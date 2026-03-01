@@ -58,7 +58,8 @@ class CsvConverter(DocumentConverter):
         markdown_table = []
 
         # Add header row
-        markdown_table.append("| " + " | ".join(rows[0]) + " |")
+        header_row = [cell.replace("|", "\\|") for cell in rows[0]]
+        markdown_table.append("| " + " | ".join(header_row) + " |")
 
         # Add separator row
         markdown_table.append("| " + " | ".join(["---"] * len(rows[0])) + " |")
@@ -70,7 +71,9 @@ class CsvConverter(DocumentConverter):
                 row.append("")
             # Truncate if row has more columns than header
             row = row[: len(rows[0])]
-            markdown_table.append("| " + " | ".join(row) + " |")
+            # Escape pipes in content
+            escaped_row = [cell.replace("|", "\\|") for cell in row]
+            markdown_table.append("| " + " | ".join(escaped_row) + " |")
 
         result = "\n".join(markdown_table)
 
